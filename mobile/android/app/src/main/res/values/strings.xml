@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tasker Mobile</string>
+    <string name="title_activity_main">Tasker Mobile</string>
+    <string name="package_name">com.example.tasker</string>
+    <string name="custom_url_scheme">com.example.tasker</string>
+</resources>

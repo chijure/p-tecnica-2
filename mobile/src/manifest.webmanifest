@@ -1,0 +1,10 @@
+{
+  "name": "Tasker Mobile",
+  "short_name": "Tasker",
+  "theme_color": "#3880ff",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": []
+}

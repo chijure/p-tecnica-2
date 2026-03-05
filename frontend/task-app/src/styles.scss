@@ -1,0 +1,15 @@
+:root {
+  --primary: #2d76ff;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --border: #e3e8f0;
+  --text: #1f2430;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+
+.app-main { max-width: 1200px; margin: 0 auto; }

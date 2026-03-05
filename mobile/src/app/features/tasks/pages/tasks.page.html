@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Logout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-badge [color]="online() ? 'success' : 'warning'">{{ online() ? 'Online' : 'Offline' }}</ion-badge>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button size="small" (click)="syncNow()" [disabled]="!online()">Sync</ion-button>
+      <ion-button size="small" color="primary" routerLink="/tasks/new">
+        <ion-icon slot="start" name="add-outline"></ion-icon>
+        Nueva
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (tasks().length) {
+    @for (task of tasks(); track task.localId) {
+      <ion-card-header>
+        <ion-card-title>{{ task.title }}</ion-card-title>
+        <ion-badge [color]="badgeColor(task)">{{ task.syncStatus }}</ion-badge>
+      </ion-card-header>
+      <ion-card-content>
+        @if (task.description) {
+          <p>{{ task.description }}</p>
+        }
+        @if (task.isCompleted) {
+          <ion-note color="success">Completada</ion-note>
+        }
+        <div class="card-actions">
+          <ion-button fill="clear" size="small" [routerLink]="['/tasks', task.localId, 'edit']">Editar</ion-button>
+          <ion-button fill="clear" size="small" color="success" (click)="complete(task)" [disabled]="task.isCompleted">Completar</ion-button>
+          <ion-button fill="clear" size="small" color="danger" (click)="remove(task)">Eliminar</ion-button>
+        </div>
+      </ion-card-content>
+    }
+  } @else {
+    <div class="empty">
+      <ion-icon name="cloud-offline" size="large"></ion-icon>
+      <p>No hay tareas todavía.</p>
+    </div>
+  }
+</ion-content>
